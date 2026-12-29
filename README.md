@@ -119,4 +119,48 @@ I would not modify PaymentMethod, checkout(), or any of the existing payment cla
 
 Question 4: Abstraction
 
+How to run:
+cd q4-abstraction
+php index.php
+
+Output:
+=== Question 4: Report Exporters ===
+
+--- CSV Output ---
+StudentID,Name,LabScore
+10987654,Kwame Mensah,88
+10987655,Ama Osei,94
+10987656,Yaw Boateng,76
+Total records: 3 | Generated on 2026-12-29
+
+--- Markdown Output ---
+# DCIT 201 Lab Scores
+
+| StudentID | Name | LabScore |
+| --- | --- | --- |
+| 10987654 | Kwame Mensah | 88 |
+| 10987655 | Ama Osei | 94 |
+| 10987656 | Yaw Boateng | 76 |
+
+*Total records: 3 | Generated on 2026-12-29*
+
+Saved CSV to: C:\Users\emido\Desktop\SCHOOL ASSIGNMENTS\DCIT 201\DCIT201 ASSIGNMENT 2\dcit201-assignment2-php-22465369\q4-abstraction/output/lab_scores.csv
+Saved Markdown to: C:\Users\emido\Desktop\SCHOOL ASSIGNMENTS\DCIT 201\DCIT201 ASSIGNMENT 2\dcit201-assignment2-php-22465369\q4-abstraction/output/lab_scores.md
+
+Caught expected error (instantiating abstract class): Cannot instantiate abstract class ReportExporter
+
+Why export() is final while formatHeader() and formatRow() are abstract:
+This applies the Template Method pattern. export() is final to lock down the overall workflow (header → rows → footer) so no subclass can break the order. formatHeader() and formatRow() are abstract because each output format (CSV, Markdown, etc.) must supply its own formatting rules.
+
+Roles of the interface, the abstract class and the trait in your solution:
+
+Interface (Exportable):
+Defines a strict contract—what any exportable object must do (export() and getFileExtension())—without providing implementation.
+
+Abstract class (ReportExporter):
+Provides a shared base for related exporters, holding common properties ($title, $date), shared workflow logic (export(), formatFooter()), and requiring subclasses to fill in the missing pieces.
+
+Trait (Timestampable):
+Allows horizontal code reuse (stamp()) that can be plugged into any class without forcing an inheritance hierarchy.
+
 A.I. use statement
