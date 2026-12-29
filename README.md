@@ -89,6 +89,34 @@ This is because getSku() is marked final in Product, PHP forbids any subclass fr
 
 Question 3: Polymorphism
 
+How to run:
+cd q3-polymorphism
+php index.php
+
+Output:
+=== Question 3: Checkout Payment Methods ===
+
+Method: MTN Mobile Money (0241234567) | Amount: GHS 200.00 | Fee: GHS 2.00 | Total: GHS 202.00
+Method: Card ending in 0366 | Amount: GHS 200.00 | Fee: GHS 5.00 | Total: GHS 205.00
+Method: Cash | Amount: GHS 200.00 | Fee: GHS 0.00 | Total: GHS 200.00
+Method: Bank Transfer (GCB Bank) | Amount: GHS 200.00 | Fee: GHS 3.50 | Total: GHS 203.50
+
+Total of all fees: GHS 10.50
+
+Caught expected exception (invalid MoMo number): Phone number must be 10 digits starting with 0.
+
+How checkout() gives a different result for each object although its code never changes:
+checkout() accepts any object implementing the PaymentMethod interface. At runtime, PHP uses polymorphism (dynamic dispatch) to call the specific getName() and getFee() implementation belonging to the object passed in.
+
+Adding a new payment system (for example gift vouchers):
+What I would add:
+A new class (e.g., GiftVoucher implements PaymentMethod) that defines getName() and getFee().
+
+What I would NOT need to change:
+I would not modify PaymentMethod, checkout(), or any of the existing payment classes.
+
+
+
 Question 4: Abstraction
 
 A.I. use statement
