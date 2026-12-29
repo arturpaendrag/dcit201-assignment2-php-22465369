@@ -50,6 +50,40 @@ External code (like the faculty dashboard) often needs to read a student's ID di
 
 Question 2: Inheritance
 
+How to run:
+cd q2-inheritance
+php index.php
+
+Output:
+=== Question 2: Campus Shop Products ===
+
+Evaporated Milk (FD-002) - GHS 18.50 | Expires: 2026-10-01
+Expired today (2026-12-29)? Yes
+
+Jasmine Rice 5kg (FD-001) - GHS 120.00 | Expires: 2027-08-15
+Expired today (2026-12-29)? No
+
+Electric Toaster (EL-010) - GHS 250.00 | Warranty: 12 months
+
+Phone before discount:
+Galaxy A55 (SP-001) - GHS 4500.00 | Warranty: 24 months | Storage: 128GB
+Phone after 10% discount:
+Galaxy A55 (SP-001) - GHS 4050.00 | Warranty: 24 months | Storage: 128GB
+
+SmartPhone instanceof ElectronicItem: true
+SmartPhone instanceof Product: true
+Parent class of SmartPhone: ElectronicItem
+Parent class of ElectronicItem: Product
+
+Why SmartPhone can use $this->name but not $this->sku:
+$name is declared protected in Product, so it is accessible inside Product and all of its subclasses (including SmartPhone). $sku is declared private in Product, which means only methods defined inside Product itself can access it directly—subclasses must use getSku().
+
+Overriding getSku():
+Error message:
+Fatal error: Cannot override final method Product::getSku() in C:\Users\emido\Desktop\SCHOOL ASSIGNMENTS\DCIT 201\DCIT201 ASSIGNMENT 2\dcit201-assignment2-php-22465369\q2-inheritance\FoodItem.php on line 32
+
+Explanation of error message:
+This is because getSku() is marked final in Product, PHP forbids any subclass from changing its implementation, guaranteeing that every product returns its SKU consistently.
 
 
 
