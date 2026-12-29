@@ -1,17 +1,24 @@
 # dcit201-assignment2-php-22465369
-# DCIT201 Assignment 2: Object Oriented Programming Principles in PHP
+# DCIT 201 Assignment 2: Object-Oriented Programming Principles in PHP
 
-Name: Midodzi Emmanuel Mawuli
-Student I.D.: 22465369
-Repository Link:
+**Name:** Midodzi Emmanuel Mawuli  
+**Student ID:** 22465369  
+**Repository link:** https://github.com/arturpaendrag/dcit201-assignment2-php-22465369
 
-Question 1: Encapsulation
+---
 
-How to run:
+## Question 1: Encapsulation
+
+### How to run
+
+```bash
 cd q1-encapsulation
 php index.php
+```
 
-Output:
+### Output
+
+```text
 === Question 1: Student Academic Record ===
 
 Created record for: Kwame Mensah (ID: 10987654)
@@ -39,22 +46,30 @@ UNKN 999 grade: N/A
 Caught expected exception (empty name): Student name cannot be empty.
 Caught expected error (accessing private $scores): Cannot access private property StudentRecord::$scores
 Caught expected error (modifying readonly $studentId): Cannot modify readonly property StudentRecord::$studentId
+```
 
-Difference between private and readonly:
-A private property can only be accessed or modified inside the class that declares it whilst a readonly property can only be initialized once (typically in the constructor) and cannot be reassigned anywhere afterward, even inside the same class.
+### Difference between private and readonly
 
-Why $studentId is public and readonly while $scores is private:
-External code (like the faculty dashboard) often needs to read a student's ID directly, and making it readonly guarantees it can never be altered after the record is created. $scores, on the other hand, is an array whose contents must be validated (course code format, 0–100 range, no duplicates). Making $scores private forces all modifications to go through addScore(), protecting the data integrity.
+A `private` property can only be accessed or modified inside the class that declares it, whilst a `readonly` property can only be initialized once (typically in the constructor) and cannot be reassigned anywhere afterward, even inside the same class.
 
+### Why $studentId is public and readonly while $scores is private
 
+External code (like the faculty dashboard) often needs to read a student's ID directly, and making it `readonly` guarantees it can never be altered after the record is created. `$scores`, on the other hand, is an array whose contents must be validated (course code format, 0–100 range, no duplicates). Making `$scores` private forces all modifications to go through `addScore()`, protecting the data integrity.
 
-Question 2: Inheritance
+---
 
-How to run:
+## Question 2: Inheritance
+
+### How to run
+
+```bash
 cd q2-inheritance
 php index.php
+```
 
-Output:
+### Output
+
+```text
 === Question 2: Campus Shop Products ===
 
 Evaporated Milk (FD-002) - GHS 18.50 | Expires: 2026-10-01
@@ -74,26 +89,36 @@ SmartPhone instanceof ElectronicItem: true
 SmartPhone instanceof Product: true
 Parent class of SmartPhone: ElectronicItem
 Parent class of ElectronicItem: Product
+```
 
-Why SmartPhone can use $this->name but not $this->sku:
-$name is declared protected in Product, so it is accessible inside Product and all of its subclasses (including SmartPhone). $sku is declared private in Product, which means only methods defined inside Product itself can access it directly—subclasses must use getSku().
+### Why SmartPhone can use $this->name but not $this->sku
 
-Overriding getSku():
+`$name` is declared `protected` in `Product`, so it is accessible inside `Product` and all of its subclasses (including `SmartPhone`). `$sku` is declared `private` in `Product`, which means only methods defined inside `Product` itself can access it directly. Subclasses must use `getSku()`.
+
+### Overriding getSku()
+
 Error message:
-Fatal error: Cannot override final method Product::getSku() in C:\Users\emido\Desktop\SCHOOL ASSIGNMENTS\DCIT 201\DCIT201 ASSIGNMENT 2\dcit201-assignment2-php-22465369\q2-inheritance\FoodItem.php on line 32
 
-Explanation of error message:
-This is because getSku() is marked final in Product, PHP forbids any subclass from changing its implementation, guaranteeing that every product returns its SKU consistently.
+```text
+Fatal error: Cannot override final method Product::getSku() in ...\q2-inheritance\FoodItem.php on line 32
+```
 
+Explanation: this is because `getSku()` is marked `final` in `Product`. PHP forbids any subclass from changing its implementation, guaranteeing that every product returns its SKU consistently.
 
+---
 
-Question 3: Polymorphism
+## Question 3: Polymorphism
 
-How to run:
+### How to run
+
+```bash
 cd q3-polymorphism
 php index.php
+```
 
-Output:
+### Output
+
+```text
 === Question 3: Checkout Payment Methods ===
 
 Method: MTN Mobile Money (0241234567) | Amount: GHS 200.00 | Fee: GHS 2.00 | Total: GHS 202.00
@@ -104,26 +129,32 @@ Method: Bank Transfer (GCB Bank) | Amount: GHS 200.00 | Fee: GHS 3.50 | Total: G
 Total of all fees: GHS 10.50
 
 Caught expected exception (invalid MoMo number): Phone number must be 10 digits starting with 0.
+```
 
-How checkout() gives a different result for each object although its code never changes:
-checkout() accepts any object implementing the PaymentMethod interface. At runtime, PHP uses polymorphism (dynamic dispatch) to call the specific getName() and getFee() implementation belonging to the object passed in.
+### How checkout() gives a different result for each object although its code never changes
 
-Adding a new payment system (for example gift vouchers):
-What I would add:
-A new class (e.g., GiftVoucher implements PaymentMethod) that defines getName() and getFee().
+`checkout()` accepts any object implementing the `PaymentMethod` interface. At runtime, PHP uses polymorphism (dynamic dispatch) to call the specific `getName()` and `getFee()` implementation belonging to the object passed in.
 
-What I would NOT need to change:
-I would not modify PaymentMethod, checkout(), or any of the existing payment classes.
+### Adding a new payment type (for example, gift vouchers)
 
+**What I would add:** a new class (e.g. `GiftVoucher implements PaymentMethod`) that defines `getName()` and `getFee()`.
 
+**What I would not need to change:** I would not modify `PaymentMethod`, `checkout()`, or any of the existing payment classes.
 
-Question 4: Abstraction
+---
 
-How to run:
+## Question 4: Abstraction
+
+### How to run
+
+```bash
 cd q4-abstraction
 php index.php
+```
 
-Output:
+### Output
+
+```text
 === Question 4: Report Exporters ===
 
 --- CSV Output ---
@@ -144,23 +175,26 @@ Total records: 3 | Generated on 2026-12-29
 
 *Total records: 3 | Generated on 2026-12-29*
 
-Saved CSV to: C:\Users\emido\Desktop\SCHOOL ASSIGNMENTS\DCIT 201\DCIT201 ASSIGNMENT 2\dcit201-assignment2-php-22465369\q4-abstraction/output/lab_scores.csv
-Saved Markdown to: C:\Users\emido\Desktop\SCHOOL ASSIGNMENTS\DCIT 201\DCIT201 ASSIGNMENT 2\dcit201-assignment2-php-22465369\q4-abstraction/output/lab_scores.md
+Saved CSV to: output/lab_scores.csv
+Saved Markdown to: output/lab_scores.md
 
 Caught expected error (instantiating abstract class): Cannot instantiate abstract class ReportExporter
+```
 
-Why export() is final while formatHeader() and formatRow() are abstract:
-This applies the Template Method pattern. export() is final to lock down the overall workflow (header → rows → footer) so no subclass can break the order. formatHeader() and formatRow() are abstract because each output format (CSV, Markdown, etc.) must supply its own formatting rules.
+### Why export() is final while formatHeader() and formatRow() are abstract
 
-Roles of the interface, the abstract class and the trait in your solution:
+This applies the Template Method pattern. `export()` is `final` to lock down the overall workflow (header → rows → footer) so no subclass can break the order. `formatHeader()` and `formatRow()` are `abstract` because each output format (CSV, Markdown, etc.) must supply its own formatting rules.
 
-Interface (Exportable):
-Defines a strict contract—what any exportable object must do (export() and getFileExtension())—without providing implementation.
+### Roles of the interface, the abstract class and the trait
 
-Abstract class (ReportExporter):
-Provides a shared base for related exporters, holding common properties ($title, $date), shared workflow logic (export(), formatFooter()), and requiring subclasses to fill in the missing pieces.
+**Interface (`Exportable`):** defines a strict contract (what any exportable object must do: `export()` and `getFileExtension()`) without providing implementation.
 
-Trait (Timestampable):
-Allows horizontal code reuse (stamp()) that can be plugged into any class without forcing an inheritance hierarchy.
+**Abstract class (`ReportExporter`):** provides a shared base for related exporters, holding common properties (`$title`, `$date`) and shared workflow logic (`export()`, `formatFooter()`), and requiring subclasses to fill in the missing pieces.
 
-A.I. use statement
+**Trait (`Timestampable`):** allows horizontal code reuse (`stamp()`) that can be plugged into any class without forcing an inheritance hierarchy.
+
+---
+
+## Use of AI tools
+
+I used Claude and ChatGPT to check my code against the assignment criteria and suggest fixes where applicable, to help draft README structure and format it appropriately, and to guide me in running the programs.
